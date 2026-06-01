@@ -1,0 +1,15 @@
+node_modules
+.env
+.env.local
+.env.*.local
+.vercel
+.next
+.output
+dist
+coverage
+playwright-report
+test-results
+.convex
+.DS_Store
+tmp
+.tmp

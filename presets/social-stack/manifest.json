@@ -1,0 +1,87 @@
+{
+  "name": "social-stack",
+  "defaultFramework": "tanstack-start",
+  "description": "Ian's Convex-first product app starter with framework, agent, testing, observability, docs, Codex/MCP, and ops scaffolding.",
+  "nextSteps": [
+    "Create the upstream TanStack Start app first, then apply this overlay with --force.",
+    "Run pnpm install and pnpm doctor:app.",
+    "Fill .env.local from .env.example and provider dashboards.",
+    "Run pnpm check once upstream dependencies are installed.",
+    "Read docs/stack/red-team.md before adding product code.",
+    "Trim or specialize .agents/skills/* after the first product vertical slice is real."
+  ],
+  "layers": [
+    "runtime",
+    "framework",
+    "convex",
+    "auth",
+    "ui",
+    "agents",
+    "mcp",
+    "testing",
+    "observability",
+    "codex",
+    "docs",
+    "ops",
+    "dependency-policy",
+    "security"
+  ],
+  "frameworkProfiles": {
+    "tanstack-start": {
+      "status": "default",
+      "reason": "Best fit for a Convex-first, URL-state-heavy, agent-heavy React app shell.",
+      "upstreamCommand": "npx @tanstack/cli@latest create",
+      "starterRole": "Typed routing/search params, loaders, BFF adapters, and Vite app loop."
+    },
+    "next": {
+      "status": "secondary",
+      "reason": "Better for marketing/content-heavy projects and the most paved Vercel integration path.",
+      "upstreamCommand": "pnpm create next-app",
+      "starterRole": "SEO/content/media-heavy apps and teams that want the most mature Vercel integration."
+    },
+    "react-router": {
+      "status": "fallback",
+      "reason": "Reasonable React fallback if TanStack Start friction outweighs typed-route and Query integration benefits.",
+      "upstreamCommand": "npx create-react-router@latest",
+      "starterRole": "More conventional Remix-style framework mode with React Router data APIs."
+    }
+  },
+  "skillBundles": {
+    "default": [
+      "agents",
+      "analytics-observability",
+      "convex",
+      "design",
+      "product-rollouts",
+      "security-review",
+      "testing",
+      "ui-ux"
+    ],
+    "optionalIntegration": [
+      "apify-ultimate-scraper",
+      "browserbase-cli",
+      "fetch",
+      "resend"
+    ],
+    "projectSpecificDoNotCopyByDefault": [
+      "customer-support",
+      "pipeline-analysis",
+      "survey-cleaning"
+    ]
+  },
+  "qualityGates": [
+    "doctor:app",
+    "check",
+    "test",
+    "test:e2e",
+    "lint:ast-grep",
+    "typecheck"
+  ],
+  "redTeamFocus": [
+    "Do not let TanStack Start server functions become a second backend.",
+    "Do not copy Social Glass domain skills as universal starter guidance.",
+    "Do not generate docs without executable checks or owner boundaries.",
+    "Do not leave write-capable MCPs unscoped or auto-approved.",
+    "Do not treat AI agent prompts as the source of truth for tool contracts."
+  ]
+}

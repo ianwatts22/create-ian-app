@@ -1,0 +1,25 @@
+version = 1
+name = "{{PROJECT_NAME}}"
+
+[setup]
+script = "pnpm install"
+
+[[actions]]
+name = "dev"
+icon = "run"
+command = "pnpm dev"
+
+[[actions]]
+name = "doctor"
+icon = "test"
+command = "pnpm doctor:app"
+
+[[actions]]
+name = "check"
+icon = "test"
+command = "pnpm check"
+
+[[actions]]
+name = "test"
+icon = "test"
+command = "pnpm test"

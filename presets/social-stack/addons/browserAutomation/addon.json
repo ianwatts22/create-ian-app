@@ -1,0 +1,5 @@
+{
+  "name": "browserAutomation",
+  "description": "Browserbase/Agentation/browser-session workflows.",
+  "dependencyGroup": "browserAutomation"
+}

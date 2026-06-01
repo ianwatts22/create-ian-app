@@ -1,0 +1,7 @@
+id: prefer-openai-agents-sdk
+language: typescript
+message: "Consider using @openai/agents SDK instead of raw openai package"
+note: "Per AGENTS.md, prefer @openai/agents for agentic logic"
+severity: hint
+rule:
+  pattern: import $_ from "openai"

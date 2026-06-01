@@ -1,0 +1,5 @@
+{
+  "name": "vectorSearch",
+  "description": "Vector-search serving layer such as Turbopuffer.",
+  "dependencyGroup": "vectorSearch"
+}

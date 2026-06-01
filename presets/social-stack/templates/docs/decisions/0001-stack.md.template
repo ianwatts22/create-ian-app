@@ -1,0 +1,27 @@
+# 0001: Initial Application Stack
+
+## Status
+
+Accepted for starter generation.
+
+## Context
+
+`{{PROJECT_NAME}}` starts from the `{{DEFAULT_FRAMEWORK}}` framework profile with Convex as the durable backend and product truth.
+
+## Decision
+
+- Framework profile: `{{DEFAULT_FRAMEWORK}}`
+- Backend truth: Convex
+- Auth: Clerk
+- Agent runtime: OpenAI Agents SDK
+- Tool contracts: Zod schemas in code
+- UI foundation: Tailwind + reusable primitives
+- Observability: Sentry/PostHog-style split between exceptions/traces and product analytics/flags
+- Quality gates: `doctor:app`, `check`, unit tests, Playwright where behavior warrants it
+
+## Consequences
+
+- Framework server functions/routes are BFF adapters, not a second backend.
+- Durable state, permissions, workflows, and run records belong in Convex.
+- Skills and docs are part of the operating system and should be pruned when unused.
+- Optional integrations should be added intentionally through feature/add-on profiles.

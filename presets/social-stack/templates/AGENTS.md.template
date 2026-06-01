@@ -1,0 +1,63 @@
+# AGENTS.md
+
+Project instructions for `{{PROJECT_NAME}}`.
+
+## Operating Principles
+
+- Preserve other agents' work in dirty worktrees.
+- Prefer small, reversible changes and boring control flow.
+- Keep product truth in Convex. Framework routes and server functions are shell/BFF adapters, not a second backend.
+- Use indexed Convex queries for growing tables.
+- Use Zod as the source of truth for tool schemas. Prefer `.nullable()` over `.optional()` for OpenAI tool args.
+- Use Effect for side-effectful orchestration with retries, timeouts, dependencies, or typed failures. Do not wrap tiny pure helpers.
+- Do not render raw backend `error.message` strings in visible UI.
+- Do not copy domain-specific Social Glass procedures unless this product has the same domain.
+
+## Stack
+
+- Framework profile: `{{DEFAULT_FRAMEWORK}}`
+- TypeScript, Node 24, pnpm 11
+- Convex for backend truth, database, storage, workflows, and durable state
+- Clerk for auth
+- Tailwind + shadcn/Radix-style primitives for UI
+- OpenAI Agents SDK for agent workflows
+- PostHog, Sentry, and Axiom-style observability
+- Vitest, Playwright, ast-grep, TypeScript, and lint gates
+
+## Boundaries
+
+- Convex owns durable state, auth/session checks, workflows, and product permissions.
+- The framework owns routing, request parsing, thin BFF endpoints, streaming adapters, and browser delivery.
+- Agents own model execution, handoffs, tool calls, and run recovery. Tool contracts live in code and Zod schemas.
+- UI owns interaction state and display adapters, not backend decisions.
+- MCP tools should default read-only. Write tools require explicit approval and narrow scope.
+
+## Local Workflow
+
+- Use `pnpm doctor:app` after setup or environment changes.
+- Use `pnpm check` before handoff.
+- Use `pnpm test` for unit tests.
+- Use `pnpm test:e2e` for committed browser tests.
+- Use PM2 for long-running local services once configured.
+- Keep docs and skills lean. Move reusable agent/operator procedures into `.agents/skills/*` and human-facing runbooks into `docs/`.
+
+## Docs Boundary
+
+- `docs/` is internal engineering, ops, compliance, and runbook documentation by default.
+- Keep external-facing docs separate if the project grows a public docs site.
+- Update `docs/stack/red-team.md` when a starter assumption proves wrong.
+
+## Skills
+
+Default starter skills:
+
+- `.agents/skills/agents/SKILL.md`: agent/tool/runtime ownership
+- `.agents/skills/analytics-observability/SKILL.md`: telemetry, flags, and production health checks
+- `.agents/skills/convex/SKILL.md`: Convex implementation boundaries
+- `.agents/skills/design/SKILL.md`: design system and visual quality guardrails
+- `.agents/skills/product-rollouts/SKILL.md`: feature flags, rollout gates, rollback criteria
+- `.agents/skills/security-review/SKILL.md`: evidence-backed security review
+- `.agents/skills/testing/SKILL.md`: validation and QA routing
+- `.agents/skills/ui-ux/SKILL.md`: runtime UX, route state, and interaction correctness
+
+Delete skills that are not used by this product after the first serious implementation pass.

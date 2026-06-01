@@ -1,0 +1,91 @@
+{
+  "runtimeCore": [
+    "react",
+    "react-dom",
+    "typescript",
+    "zod",
+    "effect",
+    "date-fns",
+    "es-toolkit",
+    "p-map"
+  ],
+  "frameworkProfiles": {
+    "tanstack-start": [
+      "@tanstack/react-start",
+      "@tanstack/react-router",
+      "@tanstack/react-query"
+    ],
+    "next": [
+      "next",
+      "@next/env"
+    ],
+    "react-router": [
+      "react-router",
+      "@react-router/dev"
+    ]
+  },
+  "backend": [
+    "convex",
+    "convex-helpers"
+  ],
+  "auth": [
+    "@clerk/backend"
+  ],
+  "agents": [
+    "openai",
+    "@openai/agents",
+    "@modelcontextprotocol/sdk"
+  ],
+  "ui": [
+    "tailwindcss",
+    "@tailwindcss/postcss",
+    "class-variance-authority",
+    "clsx",
+    "tailwind-merge",
+    "lucide-react",
+    "sonner"
+  ],
+  "observability": [
+    "@sentry/core",
+    "posthog-js",
+    "posthog-node"
+  ],
+  "testingQuality": [
+    "vitest",
+    "@vitest/coverage-v8",
+    "@playwright/test",
+    "playwright",
+    "eslint",
+    "typescript-eslint",
+    "@eslint/js",
+    "knip",
+    "dependency-cruiser",
+    "jscpd",
+    "tsx"
+  ],
+  "optionalIntegrations": {
+    "email": [
+      "resend",
+      "react-email"
+    ],
+    "scraping": [
+      "apify-client"
+    ],
+    "video": [
+      "@mux/mux-node",
+      "@mux/mux-video-react"
+    ],
+    "sms": [
+      "@convex-dev/twilio",
+      "sms-length"
+    ],
+    "vectorSearch": [
+      "@turbopuffer/turbopuffer"
+    ],
+    "browserAutomation": [
+      "agentation",
+      "agentation-mcp"
+    ]
+  },
+  "policy": "Keep default installs small. Add optional integrations only when the product has that feature."
+}

@@ -1,0 +1,5 @@
+{
+  "name": "sms",
+  "description": "Twilio/SMS workflows and message-length handling.",
+  "dependencyGroup": "sms"
+}

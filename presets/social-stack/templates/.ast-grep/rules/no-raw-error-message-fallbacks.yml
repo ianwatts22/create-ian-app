@@ -1,0 +1,14 @@
+id: no-raw-error-message-fallbacks
+language: typescript
+message: "Normalize errors before reading raw error.message in user-facing flows."
+note: "Use toUserFacingError(error, fallback).message or a shared helper instead of passing through error.message directly."
+severity: warning
+files:
+  - app/**/*.ts
+  - app/**/*.tsx
+  - components/**/*.ts
+  - components/**/*.tsx
+rule:
+  all:
+    - kind: ternary_expression
+    - regex: '\b[A-Za-z_$][A-Za-z0-9_$]*\s+instanceof Error\s*\?\s*[A-Za-z_$][A-Za-z0-9_$]*\.message\s*:'

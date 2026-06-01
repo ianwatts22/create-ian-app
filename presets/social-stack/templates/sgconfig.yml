@@ -1,0 +1,22 @@
+ruleDirs:
+  - .ast-grep/rules
+
+targets:
+  - include:
+      - app/**/*.ts
+      - app/**/*.tsx
+      - components/**/*.tsx
+      - convex/**/*.ts
+      - lib/**/*.ts
+      - lib/**/*.tsx
+      - src/**/*.ts
+      - src/**/*.tsx
+    exclude:
+      - scripts/**
+      - tests/**
+      - convex/_generated/**
+      - node_modules/**
+      - .next/**
+      - .output/**
+      - dist/**
+      - tmp/**

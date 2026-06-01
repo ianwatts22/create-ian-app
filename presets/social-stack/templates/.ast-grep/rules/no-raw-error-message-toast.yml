@@ -1,0 +1,18 @@
+id: no-raw-error-message-toast
+language: typescript
+message: "Translate errors before showing them in toasts."
+note: "Use toUserFacingError(...) or a shared helper instead of passing raw error.message through."
+severity: warning
+files:
+  - app/**/*.ts
+  - app/**/*.tsx
+  - components/**/*.ts
+  - components/**/*.tsx
+rule:
+  any:
+    - all:
+        - kind: call_expression
+        - regex: 'toast\.error\(\s*[A-Za-z_$][A-Za-z0-9_$]*\.message\s*[),]'
+    - all:
+        - kind: call_expression
+        - regex: 'toast\.error\(\s*[A-Za-z_$][A-Za-z0-9_$]*\s+instanceof Error\s*\?\s*[A-Za-z_$][A-Za-z0-9_$]*\.message\s*:'

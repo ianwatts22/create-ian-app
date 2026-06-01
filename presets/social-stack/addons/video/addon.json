@@ -1,0 +1,5 @@
+{
+  "name": "video",
+  "description": "Mux-backed upload, playback, and processing workflows.",
+  "dependencyGroup": "video"
+}

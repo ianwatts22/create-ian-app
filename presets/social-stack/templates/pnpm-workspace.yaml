@@ -1,0 +1,7 @@
+resolutionMode: highest
+minimumReleaseAge: 1440
+minimumReleaseAgeExclude: []
+
+allowBuilds:
+  esbuild: true
+  sharp: true

@@ -1,0 +1,93 @@
+{
+  "defaultCopyGeneralized": [
+    {
+      "name": "agents",
+      "source": ".agents/skills/agents",
+      "why": "General agent/tool/MCP/runtime ownership, with Social Glass specifics removed."
+    },
+    {
+      "name": "testing",
+      "source": ".agents/skills/testing",
+      "why": "General validation router and verification discipline."
+    },
+    {
+      "name": "convex",
+      "source": ".agents/skills/convex + convex-internal distilled",
+      "why": "Convex-first backend truth and mutation/index guardrails."
+    },
+    {
+      "name": "analytics-observability",
+      "source": ".agents/skills/analytics-observability distilled",
+      "why": "Reusable telemetry, flags, Sentry/PostHog workflow."
+    },
+    {
+      "name": "design",
+      "source": ".agents/skills/design distilled",
+      "why": "Reusable design-system discipline without Social Glass brand specifics."
+    },
+    {
+      "name": "ui-ux",
+      "source": ".agents/skills/ui-ux distilled",
+      "why": "Reusable route-state, perf, and interaction correctness guidance."
+    },
+    {
+      "name": "security-review",
+      "source": ".agents/skills/security-review distilled",
+      "why": "Reusable evidence-backed security review workflow."
+    },
+    {
+      "name": "product-rollouts",
+      "source": ".agents/product-rollouts distilled",
+      "why": "Reusable rollout gates, flags, and rollback criteria."
+    }
+  ],
+  "optionalByFeature": [
+    {
+      "name": "resend",
+      "includeWhen": "Email sending, inbound agent inboxes, or broadcast workflows are in scope."
+    },
+    {
+      "name": "apify-ultimate-scraper",
+      "includeWhen": "The product needs web/social data extraction."
+    },
+    {
+      "name": "browserbase-cli",
+      "includeWhen": "Browserbase sessions/functions are part of production or QA workflows."
+    },
+    {
+      "name": "fetch",
+      "includeWhen": "Simple non-browser URL fetch/scrape work is common."
+    },
+    {
+      "name": "convex-migration-helper",
+      "includeWhen": "Large schema/data migrations are planned."
+    },
+    {
+      "name": "convex-performance-audit",
+      "includeWhen": "Convex read/write cost or subscription performance is a real risk."
+    }
+  ],
+  "doNotCopyByDefault": [
+    {
+      "name": "customer-support",
+      "reason": "Social Glass SMS opt-out operational workflow."
+    },
+    {
+      "name": "pipeline-analysis",
+      "reason": "Social Glass post-processing/Apify/Mux cost workflow."
+    },
+    {
+      "name": "survey-cleaning",
+      "reason": "Social Glass survey import normalization and PII mapping."
+    },
+    {
+      "name": "product-update",
+      "reason": "Team-specific Slack/iMessage update format; should be recreated per team."
+    },
+    {
+      "name": "teammate-onboarding",
+      "reason": "Useful pattern, but access/service names must be generated per project."
+    }
+  ],
+  "redTeamRule": "A copied skill must either be generic, feature-gated, or deleted after the first product vertical slice."
+}

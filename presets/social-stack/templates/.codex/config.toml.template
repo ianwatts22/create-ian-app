@@ -1,0 +1,17 @@
+# Project-scoped Codex MCP config for {{PROJECT_NAME}}.
+# Keep this template secret-free. Add real tokens through environment variables.
+
+[mcp_servers.agentation]
+command = "pnpm"
+args = ["exec", "agentation-mcp", "server"]
+cwd = "{{PROJECT_ROOT}}"
+
+# Add project MCP servers only after the app exposes them.
+# Prefer read-only tools by default. Gate writes with approval.
+#
+# [mcp_servers.project]
+# url = "https://example.com/api/mcp"
+# bearer_token_env_var = "PROJECT_MCP_BEARER_TOKEN"
+#
+# [mcp_servers.project.tools.write_tool]
+# approval_mode = "approve"
